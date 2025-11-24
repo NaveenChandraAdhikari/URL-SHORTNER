@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>URL Shortener</h1>
+            <p>Shorten URLs with custom aliases and expiration policies</p>
+        </header>
+
+        <main>
+            <section class="shorten-section">
+                <form id="shortenForm">
+                    <div class="form-group">
+                        <label for="longUrl">Long URL *</label>
+                        <input 
+                            type="url" 
+                            id="longUrl" 
+                            placeholder="https://docs.google.com/presentation/d/..." 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customAlias">Custom Short URL (Optional)</label>
+                        <div class="alias-input">
+                            <span class="domain">dn.io/</span>
+                            <input 
+                                type="text" 
+                                id="customAlias" 
+                                placeholder="749xdef"
+                                pattern="[a-zA-Z0-9]+"
+                            >
+                        </div>
+                        <small>Letters and numbers only</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiration">Expiration Policy</label>
+                        <select id="expiration">
+                            <option value="7">7 days</option>
+                            <option value="30">30 days</option>
+                            <option value="90">90 days</option>
+                            <option value="365">1 year</option>
+                            <option value="0">Never</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Shorten URL</button>
+                </form>
+
+                <div id="alert" class="alert hidden"></div>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <h2>Shortened URLs</h2>
+                <div id="urlList"></div>
+            </section>
+
+           <section class="stats-section">
+    <h3>TOTAL CLICKS</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total URLs</span>
+            <span class="stat-value" id="totalUrls">0</span>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
